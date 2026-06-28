@@ -1,44 +1,33 @@
-const blogs = [
-  {
-    id: 1,
-    title: "next.js utilizes React Server Components",
-    author: "Someone",
-    url: "https://nextjs.org/docs/advanced-features/react-18/server-components",
-    likes: 0,
-  },
-  {
-    id: 2,
-    title: "next.js is built on top of React",
-    author: "Other One",
-    url: "https://nextjs.org/docs/getting-started",
-    likes: 0,
-  },
-  {
-    id: 3,
-    title: "next.js supports both static and dynamic rendering",
-    author: "Another One",
-    url: "https://nextjs.org/docs/advanced-features/static-and-dynamic-rendering",
-    likes: 0,
-  },
-];
+import { desc, eq, ilike } from "drizzle-orm";
+import { db } from "../../db";
+import { blogs } from "../../db/schema";
 
-let nextId = 4;
+export const getBlogs = async (filter: string) => {
+  const where = filter ? ilike(blogs.title, `%${filter}%`) : undefined;
 
-export const getBlogs = () => {
-  return blogs;
+  return db
+    .select()
+    .from(blogs)
+    .where(where)
+    .orderBy(desc(blogs.likes));
 };
 
-export const addBlog = (title: string, author: string, url: string) => {
-  blogs.push({ id: nextId++, title, author, url, likes: 0 });
+export const addBlog = async (title: string, author: string, url: string) => {
+  await db.insert(blogs).values({ title, author, url, likes: 0 });
 };
 
-export const getBlogById = (id: number) => {
-  return blogs.find((blog) => blog.id === id);
+export const getBlogById = async (id: number) => {
+  return db.query.blogs.findFirst({
+    where: eq(blogs.id, id),
+  });
 };
 
-export const like = (id: number) => {
-  const blog = blogs.find((blog) => blog.id === id);
+export const like = async (id: number) => {
+  const blog = await getBlogById(id);
   if (blog) {
-    blog.likes += 1;
+    await db
+      .update(blogs)
+      .set({ likes: blog.likes + 1 })
+      .where(eq(blogs.id, id));
   }
 };
