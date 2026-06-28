@@ -8,6 +8,13 @@
       "when": 1782653509998,
       "tag": "0000_good_bastion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1782655487783,
+      "tag": "0001_gray_spirit",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getBlogs } from "../services/blogs";
 
 const Blogs = async ({
@@ -23,8 +24,8 @@ const Blogs = async ({
       <ul>
         {blogs.map((blog) => (
           <li key={blog.id}>
-            <a href={`/blogs/${blog.id}`}>{blog.title}</a> by {blog.author},
-            likes {blog.likes}, <a href={blog.url}>link</a>
+            <Link href={`/blogs/${blog.id}`}>{blog.title}</Link> by{" "}
+            {blog.author}, likes {blog.likes}, <a href={blog.url}>link</a>
           </li>
         ))}
       </ul>
