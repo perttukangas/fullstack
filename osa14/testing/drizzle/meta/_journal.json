@@ -8,6 +8,13 @@
       "when": 1782655282396,
       "tag": "0000_blue_screwball",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796732364522,
+      "tag": "0001_ancient_alex_power",
+      "breakpoints": true
     }
   ]
 }

@@ -2,12 +2,19 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { auth } from "@/auth";
 import { addNote, toggleImportance } from "../services/notes";
 
 export const createNote = async (formData: FormData) => {
+  const session = await auth();
+  if (!session) {
+    redirect("/login");
+  }
+
   const content = formData.get("content") as string;
   const important = formData.get("important") === "on";
   await addNote(content, important);
+
   revalidatePath("/notes");
   redirect("/notes");
 };
