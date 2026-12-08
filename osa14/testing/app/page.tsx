@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Notes app",
+  description: "A simple notes application built with Next.js",
+};
+
 const Home = () => {
   return (
     <div>
