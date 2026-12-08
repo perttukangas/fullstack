@@ -1,8 +1,11 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
+import { auth } from "@/auth";
 import { db } from "../../db";
 import { users } from "../../db/schema";
 
@@ -41,4 +44,20 @@ export const registerUser = async (
   await db.insert(users).values({ username, name, passwordHash });
 
   redirect("/login");
+};
+
+export const generateApiToken = async () => {
+  const session = await auth();
+  const username = session?.user?.email;
+
+  if (!username) {
+    redirect("/login");
+  }
+
+  await db
+    .update(users)
+    .set({ token: randomUUID() })
+    .where(eq(users.username, username));
+
+  revalidatePath("/me");
 };
