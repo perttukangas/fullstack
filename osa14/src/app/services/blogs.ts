@@ -1,4 +1,4 @@
-import { desc, eq, ilike, sql } from "drizzle-orm";
+import { desc, eq, ilike } from "drizzle-orm";
 import { db } from "../../db";
 import { blogs } from "../../db/schema";
 
@@ -8,18 +8,18 @@ export const getBlogs = async (filter: string) => {
   return db.select().from(blogs).where(where).orderBy(desc(blogs.likes));
 };
 
-export const addBlog = async (title: string, author: string, url: string) => {
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  });
-
-  if (!user) {
-    throw new Error("No users available");
-  }
-
-  await db
+export const addBlog = async (
+  title: string,
+  author: string,
+  url: string,
+  userId: number,
+) => {
+  const [blog] = await db
     .insert(blogs)
-    .values({ title, author, url, likes: 0, userId: user.id });
+    .values({ title, author, url, likes: 0, userId })
+    .returning({ id: blogs.id });
+
+  return blog.id;
 };
 
 export const getBlogById = async (id: number) => {

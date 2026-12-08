@@ -29,6 +29,13 @@
       "when": 1796736649859,
       "tag": "0003_smooth_black_cat",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796737504762,
+      "tag": "0004_open_christian_walker",
+      "breakpoints": true
     }
   ]
 }

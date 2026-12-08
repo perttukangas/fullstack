@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
+import { eq } from "drizzle-orm";
+import { auth } from "@/auth";
+import { db } from "@/db";
+import { users } from "@/db/schema";
 import { getBlogById } from "../../services/blogs";
-import { likeBlog } from "../../actions/blogs";
+import { addToReadingList, likeBlog } from "../../actions/blogs";
 
 const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -9,6 +13,15 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   if (!blog) {
     notFound();
   }
+
+  const session = await auth();
+  const username = session?.user?.email;
+  const user = username
+    ? await db.query.users.findFirst({
+        where: eq(users.username, username),
+        columns: { id: true },
+      })
+    : undefined;
 
   return (
     <div>
@@ -25,6 +38,17 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
           Like
         </button>
       </form>
+      {user && user.id !== blog.userId && (
+        <form action={addToReadingList}>
+          <input type="hidden" name="blogId" value={blog.id} />
+          <button
+            type="submit"
+            className="bg-blue-600 text-white hover:bg-blue-700"
+          >
+            Add to reading list
+          </button>
+        </form>
+      )}
     </div>
   );
 };
