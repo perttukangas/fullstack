@@ -61,7 +61,7 @@ export default function RegisterPage() {
           data-testid="register-button"
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
-          Registera
+          Register
         </button>
       </form>
     </div>
