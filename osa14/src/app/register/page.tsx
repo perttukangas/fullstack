@@ -12,7 +12,20 @@ export default function RegisterPage() {
   return (
     <div>
       <h2>Register</h2>
-      {state.error && <p role="alert">{state.error}</p>}
+      {state.error && (
+        <p
+          role="alert"
+          data-testid={
+            state.error.startsWith("Username")
+              ? "username-error"
+              : state.error === "Passwords do not match"
+                ? "passwordConfirm-error"
+                : undefined
+          }
+        >
+          {state.error}
+        </p>
+      )}
       <form action={formAction}>
         <div>
           <label>

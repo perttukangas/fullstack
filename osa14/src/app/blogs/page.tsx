@@ -16,18 +16,20 @@ const Blogs = async ({
         <input
           type="text"
           name="filter"
+          data-testid="filter-input"
           defaultValue={filter ?? ""}
           placeholder="Search by title"
           className="border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500"
         />
         <button
           type="submit"
+          data-testid="search-button"
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
           Search
         </button>
       </form>
-      <ul className="space-y-2">
+      <ul data-testid="blogs-list" className="space-y-2">
         {blogs.map((blog) => (
           <li key={blog.id} className="border rounded p-3 hover:bg-gray-50">
             <Link
@@ -36,7 +38,7 @@ const Blogs = async ({
             >
               {blog.title}
             </Link>{" "}
-            by {blog.author}, likes {blog.likes},{" "}
+            by {blog.author}, {blog.likes} likes,{" "}
             <a href={blog.url} className="text-blue-600 hover:underline">
               link
             </a>

@@ -15,8 +15,8 @@ const NewBlog = () => {
 
   useEffect(() => {
     if (state.success) {
-      showNotification("note created");
-      router.push("/notes");
+      showNotification("blog created");
+      router.push("/blogs");
     }
   }, [state, showNotification, router]);
 
@@ -61,6 +61,7 @@ const NewBlog = () => {
         </div>
         <button
           type="submit"
+          data-testid="create-blog-button"
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
           Create

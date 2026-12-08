@@ -4,9 +4,11 @@ import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useNotification } from "../components/NotificationContext";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { showNotification } = useNotification();
   const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -22,6 +24,7 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid username or password");
     } else {
+      showNotification("Logged in");
       router.push("/");
       router.refresh();
     }
@@ -30,7 +33,11 @@ export default function LoginPage() {
   return (
     <div>
       <h2>Login</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && (
+        <p role="alert" data-testid="error-message" style={{ color: "red" }}>
+          {error}
+        </p>
+      )}
       <form onSubmit={handleSubmit}>
         <div>
           <label>
@@ -56,6 +63,7 @@ export default function LoginPage() {
         </div>
         <button
           type="submit"
+          data-testid="login-button"
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
           Login

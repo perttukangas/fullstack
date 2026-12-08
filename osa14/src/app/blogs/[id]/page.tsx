@@ -24,9 +24,9 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
     : undefined;
 
   return (
-    <div>
-      <h2>{blog.title}</h2>
-      <p>{blog.author}</p>
+    <div data-testid="blog-detail">
+      <h2 data-testid="blog-title">{blog.title}</h2>
+      <p data-testid="blog-author">{blog.author}</p>
       <p>{blog.url}</p>
       <p>{blog.likes} likes</p>
       <form action={likeBlog}>
@@ -43,6 +43,7 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
           <input type="hidden" name="blogId" value={blog.id} />
           <button
             type="submit"
+            data-testid="add-to-reading-list-button"
             className="bg-blue-600 text-white hover:bg-blue-700"
           >
             Add to reading list
