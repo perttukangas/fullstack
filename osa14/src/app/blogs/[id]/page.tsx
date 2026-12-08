@@ -18,7 +18,12 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
       <p>{blog.likes} likes</p>
       <form action={likeBlog}>
         <input type="hidden" name="id" value={blog.id} />
-        <button type="submit">Like</button>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white hover:bg-blue-700"
+        >
+          Like
+        </button>
       </form>
     </div>
   );

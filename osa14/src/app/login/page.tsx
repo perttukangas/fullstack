@@ -35,19 +35,40 @@ export default function LoginPage() {
         <div>
           <label>
             Username
-            <input type="text" name="username" required />
+            <input
+              type="text"
+              name="username"
+              required
+              className="border border-gray-400 bg-white text-gray-900"
+            />
           </label>
         </div>
         <div>
           <label>
             Password
-            <input type="password" name="password" required />
+            <input
+              type="password"
+              name="password"
+              required
+              className="border border-gray-400 bg-white text-gray-900"
+            />
           </label>
         </div>
-        <button type="submit">Login</button>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white hover:bg-blue-700"
+        >
+          Login
+        </button>
       </form>
       <p>
-        Don&apos;t have an account? <Link href="/register">Register</Link>
+        Don&apos;t have an account?{" "}
+        <Link
+          href="/register"
+          className="text-blue-600 hover:underline dark:text-blue-300"
+        >
+          Register
+        </Link>
       </p>
     </div>
   );

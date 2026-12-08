@@ -21,28 +21,47 @@ export default function RegisterPage() {
               type="text"
               name="username"
               defaultValue={state.values.username}
+              className="border border-gray-400 bg-white text-gray-900"
             />
           </label>
         </div>
         <div>
           <label>
             Name
-            <input type="text" name="name" defaultValue={state.values.name} />
+            <input
+              type="text"
+              name="name"
+              defaultValue={state.values.name}
+              className="border border-gray-400 bg-white text-gray-900"
+            />
           </label>
         </div>
         <div>
           <label>
             Password
-            <input type="password" name="password" />
+            <input
+              type="password"
+              name="password"
+              className="border border-gray-400 bg-white text-gray-900"
+            />
           </label>
         </div>
         <div>
           <label>
             Confirm password
-            <input type="password" name="passwordConfirm" />
+            <input
+              type="password"
+              name="passwordConfirm"
+              className="border border-gray-400 bg-white text-gray-900"
+            />
           </label>
         </div>
-        <button type="submit">Register</button>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white hover:bg-blue-700"
+        >
+          Register
+        </button>
       </form>
     </div>
   );

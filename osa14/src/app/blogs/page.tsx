@@ -10,22 +10,36 @@ const Blogs = async ({
   const blogs = await getBlogs(filter ?? "");
 
   return (
-    <div>
-      <h2>Blogs</h2>
-      <form action="/blogs" method="get">
+    <div className="max-w-2xl mx-auto p-6">
+      <h2 className="text-2xl font-bold mb-4">Blogs</h2>
+      <form className="mb-4" action="/blogs" method="get">
         <input
           type="text"
           name="filter"
           defaultValue={filter ?? ""}
           placeholder="Search by title"
+          className="border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500"
         />
-        <button type="submit">Search</button>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white hover:bg-blue-700"
+        >
+          Search
+        </button>
       </form>
-      <ul>
+      <ul className="space-y-2">
         {blogs.map((blog) => (
-          <li key={blog.id}>
-            <Link href={`/blogs/${blog.id}`}>{blog.title}</Link> by{" "}
-            {blog.author}, likes {blog.likes}, <a href={blog.url}>link</a>
+          <li key={blog.id} className="border rounded p-3 hover:bg-gray-50">
+            <Link
+              href={`/blogs/${blog.id}`}
+              className="text-blue-600 hover:underline"
+            >
+              {blog.title}
+            </Link>{" "}
+            by {blog.author}, likes {blog.likes},{" "}
+            <a href={blog.url} className="text-blue-600 hover:underline">
+              link
+            </a>
           </li>
         ))}
       </ul>
