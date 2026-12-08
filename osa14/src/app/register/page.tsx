@@ -48,7 +48,7 @@ export default function RegisterPage() {
         </div>
         <div>
           <label>
-            Confirm password
+            Confirm Password
             <input
               type="password"
               name="passwordConfirm"
@@ -58,6 +58,7 @@ export default function RegisterPage() {
         </div>
         <button
           type="submit"
+          data-testid="register-button"
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
           Register
